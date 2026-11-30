@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link } from '@/lib/navigation';
+import { cardPhoto, recoverPhoto } from '@/lib/media';
 import { Phone, ArrowRight, Eye, ShoppingCart } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 
-const PLACEHOLDER_IMG = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80';
+const PLACEHOLDER_IMG = '/placeholder.svg';
 
 const filters = ['Всі', 'Мінітрактори', 'Навісне обладнання'];
 
@@ -78,10 +79,11 @@ function ProductCard({ product, onCallbackClick }) {
       {/* Image */}
       <Link to={`/product/${product.id}`} className="relative bg-gray-50 overflow-hidden aspect-[4/3] block">
         <img
-          src={imgSrc}
+          src={cardPhoto(imgSrc)}
+          decoding="async"
           alt={product.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          onError={e => { e.target.src = PLACEHOLDER_IMG; }}
+          onError={e => { recoverPhoto(e, imgSrc, PLACEHOLDER_IMG); }}
           loading="lazy"
         />
         {/* Hover overlay */}

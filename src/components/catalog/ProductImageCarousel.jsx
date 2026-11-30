@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import { cardPhoto, recoverPhoto } from '@/lib/media';
 const isVideo = url => /\.mp4(?:[?#]|$)/i.test(url || '');
 
 export default function ProductImageCarousel({ images, badge, name }) {
@@ -41,8 +42,9 @@ export default function ProductImageCarousel({ images, badge, name }) {
           <img
           src={validImages[current]}
           alt={`${name} — фото ${current + 1}`}
+          decoding="async"
           className="w-full h-full object-contain p-2 sm:p-4"
-          onError={e => { e.target.src = 'https://via.placeholder.com/600x450?text=Фото+відсутнє'; }}
+          onError={e => { recoverPhoto(e, validImages[current], '/placeholder.svg'); }}
         />
         )}
         {validImages.length > 1 && (
@@ -78,10 +80,11 @@ export default function ProductImageCarousel({ images, badge, name }) {
                 <span className="flex h-full w-full items-center justify-center bg-[#0F1A14] text-[#C9A227]" aria-label="Відео"><Play size={20} /></span>
               ) : (
                 <img
-                src={img}
+                src={cardPhoto(img)}
+                loading="lazy" decoding="async"
                 alt={`thumbnail ${i + 1}`}
                 className="w-full h-full object-cover"
-                onError={e => { e.target.src = 'https://via.placeholder.com/64x64?text=Ф'; }}
+                onError={e => { recoverPhoto(e, img, '/placeholder.svg'); }}
               />
               )}
             </button>

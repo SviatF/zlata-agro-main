@@ -1,7 +1,8 @@
 import { Phone, ShoppingCart, Eye } from 'lucide-react';
 import { Link } from '@/lib/navigation';
+import { cardPhoto, recoverPhoto } from '@/lib/media';
 
-const PLACEHOLDER_IMG = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80';
+const PLACEHOLDER_IMG = '/placeholder.svg';
 
 const formatPrice = (price) => {
   if (!price) return null;
@@ -25,13 +26,14 @@ export default function CatalogCard({ item, onOrder }) {
           </div>
         ) : (
           <img
-            src={imgSrc}
+            src={cardPhoto(imgSrc)}
+            decoding="async"
             alt={item.name}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-600"
             style={{ transition: 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)' }}
             loading="lazy"
             onError={e => {
-              e.target.src = PLACEHOLDER_IMG;
+              recoverPhoto(e, imgSrc, PLACEHOLDER_IMG);
             }}
           />
         )}

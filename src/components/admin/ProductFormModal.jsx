@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { X, Upload, Trash2, Star, Sparkles } from 'lucide-react';
+import { optimizeUpload } from '@/lib/media';
 
 const isTractor = (ct) => ct === 'tractor';
 
@@ -106,7 +107,7 @@ ${isTractor(ct) ? `
     setUploadingMain(true);
     setUploadError('');
     try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      const { file_url } = await base44.integrations.Core.UploadFile({ file: await optimizeUpload(file) });
       if (!file_url) throw new Error('Сервер не повернув URL фото');
       set('main_image', file_url);
     } catch (e) {
@@ -120,7 +121,7 @@ ${isTractor(ct) ? `
     setUploadingGallery(true);
     setUploadError('');
     try {
-      const urls = await Promise.all([...files].map(f => base44.integrations.Core.UploadFile({ file: f }).then(r => r.file_url)));
+      const urls = await Promise.all([...files].map(async f => base44.integrations.Core.UploadFile({ file: await optimizeUpload(f) }).then(r => r.file_url)));
       const valid = urls.filter(Boolean);
       if (valid.length !== urls.length) throw new Error('Не всі фото завантажились');
       setForm(f => ({ ...f, gallery: [...f.gallery, ...valid] }));
@@ -362,7 +363,7 @@ ${isTractor(ct) ? `
               <button type="button" onClick={onClose} className="px-5 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold text-gray-600 hover:bg-gray-50 transition-colors">
                 Скасувати
               </button>
-              <button type="submit" disabled={saveMutation.isPending}
+              <button type="submit" disabled={saveMutation.isPending || uploadingMain || uploadingGallery}
                 className="btn-gold px-6 py-2.5 rounded-xl text-[#0F1A14] font-black text-sm">
                 {saveMutation.isPending ? 'Збереження...' : isEdit ? 'Зберегти' : 'Додати товар'}
               </button>
