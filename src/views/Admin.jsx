@@ -93,6 +93,41 @@ export default function Admin() {
   const [editItem, setEditItem] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const qc = useQueryClient();
+  const [mediaImport, setMediaImport] = useState({ running: false, done: 0, total: 0, copied: 0, failed: [], message: '' });
+  const importAllMedia = async () => {
+    if (mediaImport.running) return;
+    setMediaImport({ running: true, done: 0, total: 0, copied: 0, failed: [], message: 'Перевіряємо каталог…' });
+    let done = 0, copied = 0, total = 0;
+    const failed = [];
+    try {
+      const rows = await base44.entities.Product.adminFilter({}, 'sort_order', 10000);
+      const pending = rows.filter(p => [p.main_image, ...(p.gallery || [])].some(u => typeof u === 'string' && u.startsWith('https://')));
+      total = pending.length;
+      setMediaImport({ running: true, done, total, copied, failed: [], message: 'Копіюємо оригінали фотографій…' });
+      for (const p of pending) {
+        try {
+          const response = await fetch('/api/admin/import-media', {
+            method: 'POST', credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: p.id }),
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+          copied += Number(data.copied || 0);
+        } catch (e) {
+          failed.push({ id: p.id, name: p.name, error: e.message });
+        }
+        done++;
+        setMediaImport({ running: true, done, total, copied, failed: [...failed], message: 'Копіюємо оригінали фотографій…' });
+      }
+      setMediaImport({ running: false, done, total, copied, failed, message: failed.length ? 'Імпорт завершено з помилками. Повторіть для решти товарів.' : 'Імпорт завершено. Перевірено всі товари з зовнішніми фото.' });
+    } catch (e) {
+      setMediaImport({ running: false, done, total, copied, failed, message: 'Не вдалося завершити імпорт: ' + e.message });
+    } finally {
+      qc.invalidateQueries({ queryKey: ['admin-products'] });
+      qc.invalidateQueries({ queryKey: ['products'] });
+    }
+  };
 
   const { data: products = [], isLoading } = useQuery({
     queryKey: ['admin-products', tab],
@@ -173,6 +208,25 @@ export default function Admin() {
           <div><span className="text-2xl font-black text-[#0F1A14]">{products.length}</span><div className="text-xs text-gray-400">Всього</div></div>
           <div><span className="text-2xl font-black text-green-600">{products.filter(p => p.is_active !== false).length}</span><div className="text-xs text-gray-400">Активних</div></div>
           <div><span className="text-2xl font-black text-gray-400">{products.filter(p => p.is_active === false).length}</span><div className="text-xs text-gray-400">Прихованих</div></div>
+        </div>
+
+        {/* One-time authenticated media migration; safe to rerun. */}
+        <div className="bg-white rounded-2xl border border-gray-100 p-4 mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="font-bold text-sm text-[#0F1A14]">Перенесення фото в Cloudflare R2</div>
+              <p className="text-xs text-gray-500 mt-1">Копіює оригінали, не видаляючи джерело. Не закривайте вкладку під час імпорту.</p>
+            </div>
+            <Button onClick={importAllMedia} disabled={mediaImport.running} className="btn-gold text-[#0F1A14] font-black">
+              {mediaImport.running ? 'Імпорт…' : 'Перенести всі фото'}
+            </Button>
+          </div>
+          {mediaImport.message && <div aria-live="polite" className="mt-3 text-xs text-gray-600">
+            <p>{mediaImport.message}</p>
+            <p className="mt-1">Товарів: {mediaImport.done}/{mediaImport.total} · Посилань перенесено: {mediaImport.copied} · Помилок: {mediaImport.failed.length}</p>
+            {mediaImport.total > 0 && <div className="mt-2 h-2 bg-gray-100 rounded-full overflow-hidden"><div className="h-full bg-[#C9A227] transition-all" style={{width: (mediaImport.done / mediaImport.total * 100) + '%'}} /></div>}
+            {mediaImport.failed.length > 0 && <details className="mt-2 text-red-600"><summary className="cursor-pointer">Товари, що потребують повтору</summary>{mediaImport.failed.map(p => <p key={p.id} className="mt-1">{p.name}: {p.error}</p>)}</details>}
+          </div>}
         </div>
 
         {/* Table */}
