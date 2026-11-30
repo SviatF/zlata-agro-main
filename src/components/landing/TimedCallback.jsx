@@ -8,7 +8,7 @@ export default function TimedCallback(){
   let last=performance.now();const tick=()=>{const now=performance.now(),delta=now-last;last=now;
    if(callbackSeen())return;
    const active=document.activeElement;
-   const blocked=!!document.querySelector('[data-callback-dialog], [data-za-menu-open], [data-contact-dock] [aria-expanded="true"]')||!!active?.matches('input,textarea,select,[contenteditable="true"]');
+   const blocked=!!document.querySelector('[data-callback-dialog], dialog[open], [data-za-menu-open], [data-contact-dock] [aria-expanded="true"]')||!!active?.matches('input,textarea,select,[contenteditable="true"]');
    const next=advanceCallback(getCallbackElapsed(),delta,document.visibilityState==='visible',blocked,false);
    recordCallbackElapsed(next);
    if(next>=CALLBACK_DELAY&&!blocked&&document.visibilityState==='visible'){markCallbackSeen();setOpen(true);}

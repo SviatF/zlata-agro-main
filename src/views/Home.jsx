@@ -1,3 +1,4 @@
+import {FinderBanner,RecentProducts} from '@/components/shopping/ShoppingTools';
 import Navbar from '../components/landing/Navbar';
 import Hero from '../components/landing/Hero';
 import Categories from '../components/landing/Categories';
@@ -25,7 +26,9 @@ export default function Home() {
       <main>
         <Hero onCallbackClick={openCallback} />
         <Categories />
+        <FinderBanner/>
         <Products onCallbackClick={openCallback} />
+        <RecentProducts/>
         <WhyUs />
         <TradeIn onCallbackClick={() => { setSelectedProduct(null);setModalMode('tradein'); setModalOpen(true); }} />
         <DeliveryGuarantee />

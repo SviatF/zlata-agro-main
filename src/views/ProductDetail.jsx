@@ -1,3 +1,4 @@
+import {ProductTools,RecentProducts,TrackProduct} from '@/components/shopping/ShoppingTools';
 import { useState } from 'react';
 import { Link, useParams } from '@/lib/navigation';
 import { ArrowLeft, Phone, ShoppingCart, ChevronRight, Shield, Truck, RefreshCw } from 'lucide-react';
@@ -74,6 +75,7 @@ export default function ProductDetail({initialProductId} = {}) {
 
   return (
     <div className="za-premium za-product min-h-screen bg-[#F8F6F0]">
+      <TrackProduct id={item.id}/>
       {/* Top nav */}
       <div className="bg-[#0F1A14]">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -148,6 +150,7 @@ export default function ProductDetail({initialProductId} = {}) {
                 </a>
               </div>
 
+              <ProductTools item={item} inline/>
               {/* Trust badges */}
               <div className="grid grid-cols-3 gap-2 mb-5">
                 {[
@@ -190,6 +193,7 @@ export default function ProductDetail({initialProductId} = {}) {
         </div>
       </div>
 
+      <RecentProducts exclude={item.id}/>
       <FloatingButtons onCallbackClick={()=>setShowModal(true)}/>
       {showModal && <CallbackModal product={item} onClose={() => setShowModal(false)} />}
     </div>

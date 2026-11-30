@@ -1,3 +1,4 @@
+import {ProductTools} from '@/components/shopping/ShoppingTools';
 import { Phone, ShoppingCart, Eye } from 'lucide-react';
 import { Link } from '@/lib/navigation';
 import { cardPhoto, recoverPhoto } from '@/lib/media';
@@ -68,6 +69,7 @@ export default function CatalogCard({ item, onOrder }) {
         )}
       </Link>
 
+      <ProductTools item={item}/>
       {/* Body */}
       <div className="p-4 flex flex-col flex-1">
         {/* Brand / category */}

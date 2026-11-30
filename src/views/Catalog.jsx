@@ -1,3 +1,4 @@
+import {ShoppingToolbar} from '@/components/shopping/ShoppingTools';
 import { useState, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import FloatingButtons from '../components/landing/FloatingButtons';
@@ -211,6 +212,7 @@ export default function Catalog() {
         )}
       </div>
 
+      <ShoppingToolbar/>
       {/* Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         {isLoading ? (

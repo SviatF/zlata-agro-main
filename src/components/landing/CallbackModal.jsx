@@ -7,9 +7,10 @@ import { markCallbackSeen } from '@/lib/callback-session';
 const CALLBACK_FIELDS = { title: 'Замовити дзвінок', subtitle: 'Наш менеджер зателефонує вам протягом 15 хвилин', icon: Phone, label: '📞 Замовлення дзвінка' };
 const TRADEIN_FIELDS = { title: 'Заявка на обмін', subtitle: 'Заповніть форму — ми оцінимо вашу техніку та запропонуємо обмін', icon: RefreshCw, label: '🔄 Заявка на Trade-In' };
 
-export default function CallbackModal({ onClose, mode = 'callback', source='manual', product=null }) {
+export default function CallbackModal({ onClose, mode = 'callback', source='manual', product=null, requestDetails='', requestTitle='' }) {
   const isTradeIn = mode === 'tradein';
-  const cfg = isTradeIn ? TRADEIN_FIELDS : source==='timed' ? {...CALLBACK_FIELDS,title:'Допоможемо обрати техніку',subtitle:'Залиште номер — консультант допоможе підібрати модель та відповість на ваші запитання.'} : CALLBACK_FIELDS;
+  const baseCfg = isTradeIn ? TRADEIN_FIELDS : source==='timed' ? {...CALLBACK_FIELDS,title:'Допоможемо обрати техніку',subtitle:'Залиште номер — консультант допоможе підібрати модель та відповість на ваші запитання.'} : CALLBACK_FIELDS;
+  const cfg=requestTitle?{...baseCfg,title:requestTitle,subtitle:'Залиште контакти — консультант уточнить деталі вашого запиту.'}:baseCfg;
   const dialogRef=useRef(null); const closeRef=useRef(onClose); closeRef.current=onClose; const titleId=useId(); const descId=useId();
   useEffect(()=>{markCallbackSeen();const previous=document.activeElement;const oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';const dialog=dialogRef.current;dialog?.querySelector('[data-close-dialog]')?.focus();const key=e=>{if(e.key==='Escape'){e.preventDefault();closeRef.current();}else if(e.key==='Tab'){const els=[...dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href], select, textarea')].filter(el=>el.getClientRects().length);if(!els.length)return;const first=els[0],last=els[els.length-1];if(e.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){e.preventDefault();last.focus();}else if(!e.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){e.preventDefault();first.focus();}}};document.addEventListener('keydown',key);return()=>{document.removeEventListener('keydown',key);document.body.style.overflow=oldOverflow;if(previous?.isConnected)previous.focus({preventScroll:true});}},[]);
 
@@ -42,6 +43,7 @@ export default function CallbackModal({ onClose, mode = 'callback', source='manu
     msg += `\n📍 Місто/область: ${form.city || '—'}`;
     if(product?.name)msg += `\n🚜 Товар: ${product.name}\nID: ${product.id || '—'}`;
     msg += `\nДжерело форми: ${source==='timed'?'Автоматичний попап 60 с':'Ручна заявка'}`;
+    if(requestDetails)msg += '\n'+requestDetails.slice(0,2200).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
     setSubmitting(true);
     try{await sendToTelegram(msg);await navigate('/thank-you');}
     catch(e){setSubmitError(e.message||'Не вдалося надіслати заявку.');}

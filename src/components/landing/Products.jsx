@@ -1,3 +1,4 @@
+import {ProductTools} from '@/components/shopping/ShoppingTools';
 import { useState } from 'react';
 import { Link } from '@/lib/navigation';
 import { cardPhoto, recoverPhoto } from '@/lib/media';
@@ -101,6 +102,7 @@ function ProductCard({ product, onCallbackClick }) {
         )}
       </Link>
 
+      <ProductTools item={product}/>
       {/* Info */}
       <div className="flex flex-col flex-1 p-4">
         <div className="text-[#C9A227] text-[10px] font-black tracking-widest uppercase mb-1">
