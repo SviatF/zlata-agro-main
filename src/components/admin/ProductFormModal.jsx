@@ -63,6 +63,7 @@ ${isTractor(ct) ? `
 - specs (короткі характеристики через кому)
 `}`;
 
+    try {
     const result = await base44.integrations.Core.InvokeLLM({
       prompt,
       response_json_schema: {
@@ -86,7 +87,7 @@ ${isTractor(ct) ? `
     });
 
     setForm(f => ({ ...f, ...Object.fromEntries(Object.entries(result).filter(([, v]) => v)) }));
-    setExtracting(false);
+    } catch(e) { setUploadError('Помилка аналізу: '+e.message); } finally { setExtracting(false); }
   };
   const mainRef = useRef();
   const galleryRef = useRef();

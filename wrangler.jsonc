@@ -1,0 +1,21 @@
+{
+  "name": "zlata-agro-main",
+  "pages_build_output_dir": "./out",
+  "compatibility_date": "2026-11-29",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zlata-agro-catalog",
+      "database_id": "dbea52db-963f-4e3a-acb8-834abdeebec8"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "zlata-agro-media"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}
