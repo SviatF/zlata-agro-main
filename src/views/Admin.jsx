@@ -106,21 +106,39 @@ export default function Admin() {
       setMediaImport({ running: true, done, total, copied, failed: [], message: 'Копіюємо оригінали фотографій…' });
       for (const p of pending) {
         try {
-          const response = await fetch('/api/admin/import-media', {
-            method: 'POST', credentials: 'same-origin',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ id: p.id }),
-          });
-          const data = await response.json().catch(() => ({}));
-          if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
-          copied += Number(data.copied || 0);
+          let remaining = Infinity;
+          for (let batch = 0; batch < 60 && remaining > 0; batch++) {
+            const response = await fetch('/api/admin/import-media', {
+              method: 'POST', credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id: p.id }),
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+            copied += Number(data.copied || 0);
+            const nextRemaining = Number(data.remaining);
+            setMediaImport({ running: true, done, total, copied, failed: [...failed], message: 'Копіюємо оригінали фотографій…' });
+            if (!Number.isFinite(nextRemaining) || nextRemaining < 0) throw new Error('Некоректна відповідь імпорту');
+            if (nextRemaining > 0 && (!data.copied || nextRemaining >= remaining)) throw new Error((data.failed || []).join('; ') || 'Імпорт фото зупинився');
+            remaining = nextRemaining;
+          }
+          if (remaining > 0) throw new Error('Залишилися фотографії. Повторіть імпорт.');
         } catch (e) {
           failed.push({ id: p.id, name: p.name, error: e.message });
         }
         done++;
         setMediaImport({ running: true, done, total, copied, failed: [...failed], message: 'Копіюємо оригінали фотографій…' });
       }
-      setMediaImport({ running: false, done, total, copied, failed, message: failed.length ? 'Імпорт завершено з помилками. Повторіть для решти товарів.' : 'Імпорт завершено. Перевірено всі товари з зовнішніми фото.' });
+      let message = 'Імпорт завершено з помилками. Повторіть для решти товарів.';
+      if (!failed.length) {
+        try {
+          const response = await fetch('/api/admin/import-media/finish', { method: 'POST', credentials: 'same-origin' });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.error || ('HTTP ' + response.status));
+          message = result.rebuild ? 'Фото перенесено. Запущено автоматичну збірку сайту.' : 'Фото перенесено. Потрібна повторна збірка: ' + (result.error || 'Deploy Hook не підтверджено');
+        } catch (e) { message = 'Фото перенесено. Перевірка збірки: ' + e.message; }
+      }
+      setMediaImport({ running: false, done, total, copied, failed, message });
     } catch (e) {
       setMediaImport({ running: false, done, total, copied, failed, message: 'Не вдалося завершити імпорт: ' + e.message });
     } finally {
