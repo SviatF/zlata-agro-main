@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
+const isVideo = url => /\.mp4(?:[?#]|$)/i.test(url || '');
 
 export default function ProductImageCarousel({ images, badge, name }) {
   const [current, setCurrent] = useState(0);
@@ -34,12 +35,16 @@ export default function ProductImageCarousel({ images, badge, name }) {
             {badge}
           </span>
         )}
-        <img
+        {isVideo(validImages[current]) ? (
+          <video key={validImages[current]} src={validImages[current]} controls playsInline preload="metadata" className="w-full h-full object-contain p-2 sm:p-4" aria-label={name + ' — відео'} />
+        ) : (
+          <img
           src={validImages[current]}
           alt={`${name} — фото ${current + 1}`}
           className="w-full h-full object-contain p-2 sm:p-4"
           onError={e => { e.target.src = 'https://via.placeholder.com/600x450?text=Фото+відсутнє'; }}
         />
+        )}
         {validImages.length > 1 && (
           <>
             <button
@@ -69,12 +74,16 @@ export default function ProductImageCarousel({ images, badge, name }) {
                 i === current ? 'border-[#C9A227] shadow-md' : 'border-transparent hover:border-gray-300'
               }`}
             >
-              <img
+              {isVideo(img) ? (
+                <span className="flex h-full w-full items-center justify-center bg-[#0F1A14] text-[#C9A227]" aria-label="Відео"><Play size={20} /></span>
+              ) : (
+                <img
                 src={img}
                 alt={`thumbnail ${i + 1}`}
                 className="w-full h-full object-cover"
                 onError={e => { e.target.src = 'https://via.placeholder.com/64x64?text=Ф'; }}
               />
+              )}
             </button>
           ))}
         </div>

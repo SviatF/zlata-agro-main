@@ -202,7 +202,7 @@ ${isTractor(ct) ? `
                 <div className="flex flex-wrap gap-2">
                   {form.gallery.map((url, i) => (
                     <div key={i} className="relative w-16 h-16 rounded-xl overflow-hidden group border border-gray-100 flex-shrink-0">
-                      <img src={url} className="w-full h-full object-cover" alt="" />
+                      {/\.mp4(?:[?#]|$)/i.test(url) ? <video src={url} className="w-full h-full object-cover" preload="metadata" muted playsInline /> : <img src={url} className="w-full h-full object-cover" alt="" />}
                       <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
                         <button type="button" onClick={() => setAsMain(url)} title="Зробити головним"
                           className="w-6 h-6 bg-[#C9A227] rounded-full flex items-center justify-center">

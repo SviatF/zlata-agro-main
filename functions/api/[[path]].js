@@ -34,7 +34,7 @@ async function fetchImportedImage(value){
     }
     const type=(res.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
     if(!res.ok)throw Error('Джерело фото: HTTP '+res.status);
-    if(!IMG_TYPES.has(type))throw Error('Джерело не повернуло підтримуване зображення');
+    if(!IMG_TYPES.has(type)&&!(type==='video/mp4'&&/\.mp4$/i.test(new URL(value).pathname)))throw Error('Джерело не повернуло підтримуване зображення або MP4');
     const max=25*1024*1024;const len=Number(res.headers.get('content-length')||0);if(len>max)throw Error('Фото перевищує 25 МБ');
     if(!res.body)throw Error('Порожня відповідь джерела');
     const reader=res.body.getReader();const chunks=[];let size=0;
@@ -52,7 +52,7 @@ async function importProductMedia(env,id){
   const batch=unique.slice(0,4),mapped=new Map(),failed=[];
   for(const u of batch){
     try{
-      allowedImageUrl(u);const key='imported/'+await hash(u);let object=await env.MEDIA.head(key);
+      allowedImageUrl(u);const key='imported/'+await hash(u)+(/\.mp4$/i.test(new URL(u).pathname)?'.mp4':'');let object=await env.MEDIA.head(key);
       if(!object||!object.size){const {bytes,type}=await fetchImportedImage(u);const digest=await crypto.subtle.digest('SHA-256',bytes);
         object=await env.MEDIA.put(key,bytes,{sha256:digest,httpMetadata:{contentType:type,cacheControl:'public, max-age=31536000, immutable'}});
         if(!object||object.size!==bytes.byteLength)throw Error('Розмір файлу в R2 не збігається');
