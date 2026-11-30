@@ -27,19 +27,21 @@ const getEquipmentSpecs = (item) => [
   { label: 'Сумісність', value: item.compatibility || 'Forte, ДМТЗ, Скаут, Dongfeng' },
 ].filter(s => s.value && s.value !== '—');
 
-export default function ProductDetail() {
-  const { productId } = useParams();
+export default function ProductDetail({initialProductId} = {}) {
+  const params = useParams();
+  const productId = initialProductId || params.productId;
   const [showModal, setShowModal] = useState(false);
 
   const { data: item, isLoading } = useQuery({
     queryKey: ['product', productId],
+    enabled: !!productId,
     queryFn: async () => {
       const results = await base44.entities.Product.filter({ id: productId });
       return results[0] || null;
     },
   });
 
-  if (isLoading) {
+  if (!productId || isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F8F6F0]">
         <div className="w-8 h-8 border-4 border-gray-200 border-t-[#C9A227] rounded-full animate-spin" />

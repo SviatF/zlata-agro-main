@@ -1,0 +1,4 @@
+import { QueryClient, dehydrate } from '@tanstack/react-query';
+import products from '../../data/products.json';
+export const allProducts=products.filter(p=>p.is_active).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)||a.id.localeCompare(b.id));
+export function catalogProps(mode,id){const qc=new QueryClient(); const tractors=allProducts.filter(p=>p.category_type==='tractor'),equipment=allProducts.filter(p=>p.category_type==='equipment');if(mode==='home'){qc.setQueryData(['products','tractor'],tractors.slice(0,20));qc.setQueryData(['products','equipment'],equipment.slice(0,20));}if(mode==='catalog'){qc.setQueryData(['products','tractors'],tractors);qc.setQueryData(['products','equipment'],equipment);}if(mode==='product'){qc.setQueryData(['product',id],allProducts.find(p=>p.id===id)||null);}return {dehydratedState:dehydrate(qc)};}

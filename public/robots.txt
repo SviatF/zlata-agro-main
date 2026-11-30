@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /thank-you
+Disallow: /product-runtime
+Sitemap: https://zlataagro.com.ua/sitemap.xml

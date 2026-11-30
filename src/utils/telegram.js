@@ -1,0 +1,1 @@
+export async function sendToTelegram(message){const response=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});if(!response.ok)throw Error('Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте.');return response.json();}

@@ -1,0 +1,1 @@
+import ThankYou from '@/views/ThankYou';import Seo from '@/components/Seo';export default function Page(){return <><Seo title="Дякуємо за заявку — Zlata Agro" path="/thank-you" noindex/><ThankYou/></>;}
