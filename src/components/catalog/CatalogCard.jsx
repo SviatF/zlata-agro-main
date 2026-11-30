@@ -15,7 +15,7 @@ export default function CatalogCard({ item, onOrder }) {
   const showLoading = false;
 
   return (
-    <div className="group relative bg-white rounded-2xl overflow-hidden border border-gray-100/80 hover:border-[#C9A227]/40 transition-all duration-400 flex flex-col card-hover-lift"
+    <div className="za-product-card group relative bg-white rounded-2xl overflow-hidden border border-gray-100/80 hover:border-[#C9A227]/40 transition-all duration-400 flex flex-col card-hover-lift"
       style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
 
       {/* Image area */}

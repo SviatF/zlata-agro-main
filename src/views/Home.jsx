@@ -16,24 +16,26 @@ import { useState } from 'react';
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState('callback');
+  const [selectedProduct,setSelectedProduct]=useState(null);
+  const openCallback=(product=null)=>{setSelectedProduct(product?.id?product:null);setModalMode('callback');setModalOpen(true)};
 
   return (
-    <div className="font-sans bg-white text-gray-900 overflow-x-hidden">
-      <Navbar onCallbackClick={() => { setModalMode('callback'); setModalOpen(true); }} />
+    <div className="za-premium za-home font-sans bg-white text-gray-900 overflow-x-hidden">
+      <Navbar onCallbackClick={openCallback} />
       <main>
-        <Hero onCallbackClick={() => { setModalMode('callback'); setModalOpen(true); }} />
+        <Hero onCallbackClick={openCallback} />
         <Categories />
-        <Products onCallbackClick={() => { setModalMode('callback'); setModalOpen(true); }} />
+        <Products onCallbackClick={openCallback} />
         <WhyUs />
-        <TradeIn onCallbackClick={() => { setModalMode('tradein'); setModalOpen(true); }} />
+        <TradeIn onCallbackClick={() => { setSelectedProduct(null);setModalMode('tradein'); setModalOpen(true); }} />
         <DeliveryGuarantee />
         <About />
         <Testimonials />
         <Contact />
       </main>
       <Footer />
-      <FloatingButtons onCallbackClick={() => { setModalMode('callback'); setModalOpen(true); }} />
-      {modalOpen && <CallbackModal onClose={() => setModalOpen(false)} mode={modalMode} />}
+      <FloatingButtons onCallbackClick={openCallback} />
+      {modalOpen && <CallbackModal onClose={() => setModalOpen(false)} mode={modalMode} product={selectedProduct} />}
     </div>
   );
 }

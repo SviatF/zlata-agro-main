@@ -75,7 +75,7 @@ function ProductCard({ product, onCallbackClick }) {
   const price = product.price ? product.price.toLocaleString('uk-UA') : null;
 
   return (
-    <div className="group bg-white rounded-2xl border border-gray-100 hover:border-[#C9A227]/30 hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col card-hover-lift">
+    <div className="za-product-card group bg-white rounded-2xl border border-gray-100 hover:border-[#C9A227]/30 hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col card-hover-lift">
       {/* Image */}
       <Link to={`/product/${product.id}`} className="relative bg-gray-50 overflow-hidden aspect-[4/3] block">
         <img
@@ -135,7 +135,7 @@ function ProductCard({ product, onCallbackClick }) {
           </div>
           <div className="flex gap-2">
             <button
-              onClick={onCallbackClick}
+              onClick={()=>onCallbackClick(product)}
               className="flex-1 btn-gold text-[#0F1A14] font-black py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5"
             >
               <ShoppingCart size={13} /> Замовити

@@ -5,7 +5,7 @@ export async function sendToTelegram(message){
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok)throw Error(result.error||'Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте.');
   pending={id:result.id,at:Date.now()};
-  try{sessionStorage.setItem(KEY,JSON.stringify(pending));}catch{}
+  try{sessionStorage.setItem(KEY,JSON.stringify(pending));sessionStorage.setItem('za_callback_seen_v1','1');}catch{}
   return result;
 }
 export function consumeLeadConversion(){

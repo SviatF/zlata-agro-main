@@ -1,32 +1,33 @@
 import { ArrowRight } from 'lucide-react';
+import { Link } from '@/lib/navigation';
 
 const cats = [
   {
     title: 'Мінітрактори',
     desc: 'Потужні мінітрактори від 24 до 55 к.с. для будь-яких угідь',
     img: '/media/imported/home-category-1.webp',
-    count: '20+ моделей',
+    count: 'Моделі та ціни', href:'/catalog',
     color: 'from-[#0F1A14] to-[#1B3A2D]',
   },
   {
     title: 'Навісне обладнання',
     desc: 'Плуги, фрези, сівалки, косарки та мульчери для вашого трактора',
     img: '/media/imported/home-category-2.webp',
-    count: '50+ найменувань',
+    count: 'Підбір обладнання', href:'/catalog?category=equipment',
     color: 'from-[#1B2C1B] to-[#2D4A2D]',
   },
   {
     title: 'Trade-In трактори',
     desc: 'Обміняйте старий трактор на новий з мінімальною доплатою',
     img: '/media/imported/home-category-3.webp',
-    count: 'Вигідні умови',
+    count: 'Оновлення техніки', href:'#tradein',
     color: 'from-[#2A1A00] to-[#4A3000]',
   },
   {
     title: 'Запчастини',
     desc: 'Оригінальні запчастини та витратні матеріали з гарантією',
     img: '/media/imported/home-category-4.webp',
-    count: '500+ позицій',
+    count: 'Запит консультанту', href:'#contact',
     color: 'from-[#1a1a2e] to-[#2d2d4a]',
   },
 ];
@@ -41,22 +42,20 @@ export default function Categories() {
             <h2 className="text-4xl md:text-5xl font-black text-[#0F1A14] leading-tight">Категорії<br /><span className="text-[#C9A227]">товарів</span></h2>
           </div>
           <p className="text-gray-500 max-w-sm text-sm leading-relaxed">
-            Понад 100 найменувань техніки та обладнання для вашого господарства. Все в одному місці.
+            Техніка, обладнання та сервіс — підберіть рішення для вашого господарства.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {cats.map((cat) => (
-            <div
-              key={cat.title}
-              onClick={() => document.querySelector('#products')?.scrollIntoView({ behavior: 'smooth' })}
-              className="group relative overflow-hidden rounded-2xl cursor-pointer aspect-[3/4] bg-gray-900"
+            <Link to={cat.href} key={cat.title}
+              className="za-category-card group relative overflow-hidden rounded-2xl cursor-pointer aspect-[3/4] bg-gray-900"
             >
               <img
                 src={cat.img}
                 alt={cat.title}
                 width={1024} height={1024} loading="lazy" decoding="async"
-                className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500"
+                className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-80 group-hover:scale-105 transition-all duration-500"
               />
               <div className={`absolute inset-0 bg-gradient-to-t ${cat.color} opacity-70`} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -64,7 +63,7 @@ export default function Categories() {
               <div className="absolute inset-0 flex flex-col justify-end p-6">
                 <span className="text-[#C9A227] text-xs font-bold tracking-widest uppercase mb-2 opacity-80">{cat.count}</span>
                 <h3 className="text-white text-xl font-black mb-2 leading-tight">{cat.title}</h3>
-                <p className="text-gray-300 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                <p className="text-gray-300 text-sm leading-relaxed opacity-100 transition-all duration-300">
                   {cat.desc}
                 </p>
                 <div className="mt-4 flex items-center gap-2 text-[#C9A227] text-sm font-bold">
@@ -72,7 +71,7 @@ export default function Categories() {
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

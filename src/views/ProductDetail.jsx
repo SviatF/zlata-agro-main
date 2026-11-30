@@ -4,6 +4,7 @@ import { ArrowLeft, Phone, ShoppingCart, ChevronRight, Shield, Truck, RefreshCw 
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import CallbackModal from '../components/landing/CallbackModal';
+import FloatingButtons from '../components/landing/FloatingButtons';
 import ProductImageCarousel from '../components/catalog/ProductImageCarousel';
 
 const PLACEHOLDER_IMG = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80';
@@ -72,7 +73,7 @@ export default function ProductDetail({initialProductId} = {}) {
   const displayImages = images.length > 0 ? images : [PLACEHOLDER_IMG];
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0]">
+    <div className="za-premium za-product min-h-screen bg-[#F8F6F0]">
       {/* Top nav */}
       <div className="bg-[#0F1A14]">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -189,7 +190,8 @@ export default function ProductDetail({initialProductId} = {}) {
         </div>
       </div>
 
-      {showModal && <CallbackModal onClose={() => setShowModal(false)} />}
+      <FloatingButtons onCallbackClick={()=>setShowModal(true)}/>
+      {showModal && <CallbackModal product={item} onClose={() => setShowModal(false)} />}
     </div>
   );
 }

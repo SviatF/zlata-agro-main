@@ -27,9 +27,9 @@ export default function Navbar({ onCallbackClick }) {
   };
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+    <header className={`za-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
       scrolled
-        ? 'bg-[#0A1209]/95 backdrop-blur-xl shadow-2xl border-b border-white/5'
+        ? 'bg-[#0A1209]/95 backdrop-blur-xl border-b border-white/5'
         : 'bg-transparent'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-18 py-4">
@@ -85,7 +85,7 @@ export default function Navbar({ onCallbackClick }) {
         </div>
 
         {/* Mobile burger */}
-        <button onClick={() => setMobileOpen(!mobileOpen)}
+        <button aria-label="Меню" aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}
           className="lg:hidden w-10 h-10 flex items-center justify-center text-white hover:text-[#C9A227] transition-colors">
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -93,7 +93,7 @@ export default function Navbar({ onCallbackClick }) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden glass-dark border-t border-white/10">
+        <div data-za-menu-open className="lg:hidden glass-dark border-t border-white/10">
           <div className="max-w-7xl mx-auto px-4 py-4 space-y-1">
             {navLinks.map(link => (
               <button key={link.label} onClick={() => scrollTo(link.href)}

@@ -1,4 +1,6 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useRouter } from 'next/router';
+import FloatingButtons from '../components/landing/FloatingButtons';
 import { Link } from '@/lib/navigation';
 import { SlidersHorizontal, Search, Phone, ArrowLeft, ChevronDown, X, Sparkles } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
@@ -22,6 +24,9 @@ export default function Catalog() {
   const [priceMax, setPriceMax] = useState('');
   const [showFilters, setShowFilters] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [selectedProduct,setSelectedProduct]=useState(null);
+  const openCallback=(item=null)=>{setSelectedProduct(item?.id?item:null);setShowModal(true)};
+  const router=useRouter();useEffect(()=>{if(router.isReady&&router.query.category==='equipment')setTab('equipment');},[router.isReady,router.query.category]);
 
   const { data: allProducts = [], isLoading } = useQuery({
     queryKey: ['products', tab],
@@ -50,7 +55,7 @@ export default function Catalog() {
   const activeFiltersCount = selectedBrands.length + selectedCategories.length + (priceMax ? 1 : 0);
 
   return (
-    <div className="min-h-screen bg-[#F5F3EE]">
+    <div className="za-premium za-catalog min-h-screen bg-[#F5F3EE]">
       {/* Header */}
       <div className="bg-[#080E09] relative overflow-hidden">
         {/* BG grid */}
@@ -110,7 +115,7 @@ export default function Catalog() {
       </div>
 
       {/* Sticky toolbar */}
-      <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
+      <div className="za-toolbar bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-3">
           {/* Search */}
           <div className="flex-1 min-w-[180px] relative">
@@ -236,7 +241,7 @@ export default function Catalog() {
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
             {filtered.map(item => (
-              <CatalogCard key={item.id} item={item} onOrder={() => setShowModal(true)} />
+              <CatalogCard key={item.id} item={item} onOrder={() => openCallback(item)} />
             ))}
           </div>
         ) }
@@ -258,7 +263,7 @@ export default function Catalog() {
               className="btn-gold text-[#0F1A14] font-black px-8 py-3.5 rounded-xl flex items-center gap-2">
               <Phone size={16} /> 097 117 08 54
             </a>
-            <button onClick={() => setShowModal(true)}
+            <button onClick={()=>openCallback()}
               className="border border-white/20 hover:border-[#C9A227]/50 text-white hover:text-[#C9A227] font-bold px-8 py-3.5 rounded-xl transition-all glass-dark">
               Замовити дзвінок
             </button>
@@ -266,7 +271,8 @@ export default function Catalog() {
         </div>
       </div>
 
-      {showModal && <CallbackModal onClose={() => setShowModal(false)} />}
+      <FloatingButtons onCallbackClick={()=>openCallback()}/>
+      {showModal && <CallbackModal product={selectedProduct} onClose={() => setShowModal(false)} />}
     </div>
   );
 }
