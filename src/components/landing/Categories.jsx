@@ -4,28 +4,28 @@ const cats = [
   {
     title: 'Мінітрактори',
     desc: 'Потужні мінітрактори від 24 до 55 к.с. для будь-яких угідь',
-    img: 'https://media.base44.com/images/public/6a0f64c852e104fedcac396a/f03e1c86d_generated_image.png',
+    img: '/media/imported/home-category-1.webp',
     count: '20+ моделей',
     color: 'from-[#0F1A14] to-[#1B3A2D]',
   },
   {
     title: 'Навісне обладнання',
     desc: 'Плуги, фрези, сівалки, косарки та мульчери для вашого трактора',
-    img: 'https://media.base44.com/images/public/6a0f64c852e104fedcac396a/b5133b06e_generated_image.png',
+    img: '/media/imported/home-category-2.webp',
     count: '50+ найменувань',
     color: 'from-[#1B2C1B] to-[#2D4A2D]',
   },
   {
     title: 'Trade-In трактори',
     desc: 'Обміняйте старий трактор на новий з мінімальною доплатою',
-    img: 'https://media.base44.com/images/public/6a0f64c852e104fedcac396a/ee66ceaaf_generated_image.png',
+    img: '/media/imported/home-category-3.webp',
     count: 'Вигідні умови',
     color: 'from-[#2A1A00] to-[#4A3000]',
   },
   {
     title: 'Запчастини',
     desc: 'Оригінальні запчастини та витратні матеріали з гарантією',
-    img: 'https://media.base44.com/images/public/6a0f64c852e104fedcac396a/263dca857_generated_image.png',
+    img: '/media/imported/home-category-4.webp',
     count: '500+ позицій',
     color: 'from-[#1a1a2e] to-[#2d2d4a]',
   },
@@ -55,6 +55,7 @@ export default function Categories() {
               <img
                 src={cat.img}
                 alt={cat.title}
+                width={1024} height={1024} loading="lazy" decoding="async"
                 className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500"
               />
               <div className={`absolute inset-0 bg-gradient-to-t ${cat.color} opacity-70`} />

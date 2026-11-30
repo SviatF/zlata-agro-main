@@ -56,12 +56,18 @@ function ContactCard({ item }) {
 export default function Contact() {
   const [form, setForm] = useState({ name: '', phone: '', message: '' });
   const navigate = useNavigate();
+  const [submitting,setSubmitting]=useState(false);
+  const [submitError,setSubmitError]=useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if(submitting)return;
+    setSubmitError('');
     const msg = `📩 <b>Нова заявка з сайту</b>\n\n👤 Ім'я: ${form.name}\n📱 Телефон: ${form.phone}${form.message ? '\n\n💬 Повідомлення: ' + form.message : ''}`;
-    await sendToTelegram(msg);
-    navigate('/thank-you');
+    setSubmitting(true);
+    try{await sendToTelegram(msg);await navigate('/thank-you');}
+    catch(e){setSubmitError(e.message||'Не вдалося надіслати заявку.');}
+    finally{setSubmitting(false);}
   };
 
   const mapSrc = 'https://maps.google.com/maps?q=Stoyaniv+Lvivska+Oblast+Ukraine&output=embed&z=13';
@@ -122,7 +128,7 @@ export default function Contact() {
                 />
               </div>
               <button
-                type="submit"
+                type="submit" disabled={submitting} aria-busy={submitting}
                 className="w-full bg-[#C9A227] hover:bg-[#b8921f] text-[#0F1A14] font-black py-4 rounded-xl flex items-center justify-center gap-2 transition-all hover:shadow-lg active:scale-[0.98] text-base"
               >
                 <Send size={16} />
@@ -131,7 +137,8 @@ export default function Contact() {
               <p className="text-xs text-gray-400 text-center">
                 Натискаючи кнопку, ви погоджуєтесь з обробкою персональних даних
               </p>
-            </form>
+            {submitError&&<p role="alert" className="text-sm text-red-600">{submitError}</p>}
+          </form>
           </div>
 
           {/* Map */}

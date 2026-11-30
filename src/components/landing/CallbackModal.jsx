@@ -13,6 +13,8 @@ export default function CallbackModal({ onClose, mode = 'callback' }) {
   const [form, setForm] = useState({ name: '', phone: '', city: '', condition: '', brand: '' });
   const [phoneError, setPhoneError] = useState('');
   const navigate = useNavigate();
+  const [submitting,setSubmitting]=useState(false);
+  const [submitError,setSubmitError]=useState('');
 
   const handlePhoneChange = (e) => {
     let val = e.target.value.replace(/\D/g, '');
@@ -26,14 +28,18 @@ export default function CallbackModal({ onClose, mode = 'callback' }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if(submitting)return;
+    setSubmitError('');
     if (form.phone.length < 9) { setPhoneError('Введіть 9 цифр після +380'); return; }
     let msg = `<b>${cfg.label}</b>\n\n👤 Ім'я: ${form.name}\n📱 Телефон: ${fullPhone}`;
     if (isTradeIn) {
       msg += `\n🔧 Стан техніки: ${form.condition || '—'}\n🏭 Марка техніки: ${form.brand || '—'}`;
     }
     msg += `\n📍 Місто/область: ${form.city || '—'}`;
-    await sendToTelegram(msg);
-    navigate('/thank-you');
+    setSubmitting(true);
+    try{await sendToTelegram(msg);await navigate('/thank-you');}
+    catch(e){setSubmitError(e.message||'Не вдалося надіслати заявку.');}
+    finally{setSubmitting(false);}
   };
 
   const IconCmp = cfg.icon;
@@ -116,7 +122,7 @@ export default function CallbackModal({ onClose, mode = 'callback' }) {
               {phoneError && <p className="text-red-500 text-xs mt-1">{phoneError}</p>}
             </div>
             <button
-              type="submit"
+              type="submit" disabled={submitting} aria-busy={submitting}
               className="w-full bg-[#C9A227] hover:bg-[#b8921f] text-[#0F1A14] font-black py-4 rounded-xl transition-all hover:shadow-lg active:scale-[0.98] text-base mt-2"
             >
               {isTradeIn ? 'Залишити заявку на обмін' : 'Замовити дзвінок'}
@@ -124,6 +130,7 @@ export default function CallbackModal({ onClose, mode = 'callback' }) {
             <p className="text-xs text-gray-400 text-center">
               Натискаючи кнопку, ви погоджуєтесь з обробкою персональних даних
             </p>
+          {submitError&&<p role="alert" className="text-sm text-red-600">{submitError}</p>}
           </form>
         </div>
       </div>

@@ -4,21 +4,21 @@ import { Link } from '@/lib/navigation';
 
 const slides = [
   {
-    img: 'https://media.base44.com/images/public/6a0f64c852e104fedcac396a/e1d98f285_generated_image.png',
+    img: '/media/imported/home-hero-1.webp',
     tag: 'Мінітрактори 2025',
     title: ['Потужна техніка', 'для вашого', 'господарства'],
     sub: 'Офіційні дилери провідних брендів. Доставка по всій Україні.',
     accent: 2,
   },
   {
-    img: 'https://media.base44.com/images/public/6a0f64c852e104fedcac396a/14e1e4389_generated_image.png',
+    img: '/media/imported/home-hero-2.webp',
     tag: 'Trade-In програма',
     title: ['Обміняйте старий', 'трактор на', 'новий вигідно'],
     sub: 'Найкращі умови обміну вашої техніки. Доплата мінімальна.',
     accent: 2,
   },
   {
-    img: 'https://media.base44.com/images/public/6a0f64c852e104fedcac396a/cdcb8540b_generated_image.png',
+    img: '/media/imported/home-hero-3.webp',
     tag: 'Навісне обладнання',
     title: ['Повний комплект', 'для будь-яких', 'агрозавдань'],
     sub: 'Плуги, фрези, сівалки та косарки. Професійна якість.',
@@ -53,7 +53,7 @@ export default function Hero({ onCallbackClick }) {
       {slides.map((s, i) => (
         <div key={i} className={`absolute inset-0 transition-all duration-1500 ${i === current ? 'opacity-100 scale-100' : 'opacity-0 scale-105'}`}
           style={{ transitionDuration: '1.5s' }}>
-          <img src={s.img} alt="" className="w-full h-full object-cover" />
+          <img src={s.img} alt="" width={1024} height={1024} fetchPriority={i === 0 ? "high" : "low"} decoding="async" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#050C06]/95 via-[#050C06]/70 to-[#050C06]/20" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050C06] via-transparent to-transparent" />
         </div>

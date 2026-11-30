@@ -1,11 +1,14 @@
 import { useEffect } from 'react';
+import { consumeLeadConversion } from '../utils/telegram';
 import { CheckCircle2, Phone, ArrowLeft } from 'lucide-react';
 
 export default function ThankYou() {
   useEffect(() => {
-    // GTM dataLayer push for conversion tracking
-    if (window.dataLayer) {
+    const leadId=consumeLeadConversion();
+    if (leadId) {
+      window.dataLayer=window.dataLayer||[];
       window.dataLayer.push({
+        event_id: leadId,
         event: 'conversion',
         eventCategory: 'Lead',
         eventAction: 'form_submit',
