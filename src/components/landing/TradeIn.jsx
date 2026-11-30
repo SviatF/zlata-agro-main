@@ -1,4 +1,3 @@
-import {useShopping} from '@/components/shopping/ShoppingTools';
 import { ArrowRight, CheckCircle2, RefreshCw } from 'lucide-react';
 
 const steps = [
@@ -16,7 +15,6 @@ const perks = [
 ];
 
 export default function TradeIn({ onCallbackClick }) {
-  const {openPanel}=useShopping();
   return (
     <section id="tradein" className="py-24 bg-[#F8F6F0] relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
@@ -47,10 +45,10 @@ export default function TradeIn({ onCallbackClick }) {
               ))}
             </ul>
             <button
-              onClick={()=>openPanel('trade')}
+              onClick={onCallbackClick}
               className="group flex items-center gap-2 bg-[#0F1A14] hover:bg-[#1B3A2D] text-white font-bold px-8 py-4 rounded-xl transition-all text-base hover:shadow-xl active:scale-95"
             >
-              Розрахувати доплату
+              Залишити заявку на обмін
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
