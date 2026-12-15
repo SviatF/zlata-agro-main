@@ -1,10 +1,10 @@
 import Head from 'next/head';
 const site='https://zlataagro.com.ua';
-const defaultTitle='Zlata Agro — Мінітрактори й агротехніка України';
-const defaultDescription='Zlata Agro — офіційні дилери мінітракторів і навісного обладнання. Великий вибір, гарантія, trade-in програма, доставка по всій Україні.';
+const defaultTitle='Мінітрактори та агротехніка в Україні | Zlata Agro';
+const defaultDescription='Мінітрактори та навісне обладнання Zlata Agro: моделі, ціни, характеристики, консультації з підбору, Trade-In, гарантія та доставка по Україні.';
 const defaultImage='/media/imported/home-hero-1.webp';
 const absolute=u=>typeof u==='string'&&u.startsWith('/')?site+u:u;
-const isImage=u=>typeof u==='string'&&!/\.mp4(?:[?#]|$)/i.test(u);
+const isImage=u=>typeof u==='string'&&u.trim()!==''&&!/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(u);
 export default function Seo({title=defaultTitle,description=defaultDescription,path='/',image=defaultImage,noindex=false,product}){
   const canonical=site+path;
   const imageUrl=absolute(image||defaultImage);
@@ -14,6 +14,7 @@ export default function Seo({title=defaultTitle,description=defaultDescription,p
   if(!noindex&&path==='/')graph.push(org,website);
   if(!noindex&&path!=='/'){
     const crumbs=[{'@type':'ListItem',position:1,name:'Головна',item:site+'/'},{'@type':'ListItem',position:2,name:'Каталог техніки',item:site+'/catalog'}];
+    if(path==='/catalog/equipment')crumbs.push({'@type':'ListItem',position:3,name:'Навісне обладнання',item:canonical});
     if(product)crumbs.push({'@type':'ListItem',position:3,name:product.name,item:canonical});
     graph.push({'@type':'BreadcrumbList',itemListElement:crumbs});
   }
@@ -26,7 +27,6 @@ export default function Seo({title=defaultTitle,description=defaultDescription,p
   const schema=graph.length?{'@context':'https://schema.org','@graph':graph}:null;
   return <Head>
     <title>{title}</title><meta name="description" content={description}/>
-    <meta name="keywords" content="мінітрактор купити, трактор ціна Україна, навісне обладнання, агротехніка, Forte, ДМТЗ, Скаут, Dongfeng, trade-in трактор"/>
     <meta name="robots" content={noindex?'noindex, nofollow':'index, follow'}/>
     <link rel="canonical" href={canonical}/>
     <meta property="og:type" content={product?'product':'website'}/><meta property="og:url" content={canonical}/>

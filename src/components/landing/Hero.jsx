@@ -2,9 +2,9 @@ import { ArrowRight, Shield, Truck, RefreshCw, Phone, ChevronLeft, ChevronRight,
 import { useState, useEffect } from 'react';
 import { Link } from '@/lib/navigation';
 const slides=[
- {img:'/media/imported/home-hero-1.webp',tag:'Мінітрактори · Агротехніка',title:['Потужна техніка','для вашого','господарства'],sub:'Офіційні дилери провідних брендів. Допоможемо підібрати техніку під ваші завдання та бюджет.',cta:'Переглянути каталог',href:'/catalog'},
+ {img:'/media/imported/home-hero-1.webp',tag:'Мінітрактори · Агротехніка',title:['Мінітрактори','та агротехніка','для господарства'],sub:'Офіційні дилери провідних брендів. Допоможемо підібрати техніку під ваші завдання та бюджет.',cta:'Переглянути каталог',href:'/catalog'},
  {img:'/media/imported/home-hero-2.webp',tag:'Trade-In · Обмін техніки',title:['Оновіть техніку','на вигідних','умовах'],sub:'Розкажіть про ваш трактор — допоможемо оцінити можливості обміну та підібрати нову модель.',cta:'Дізнатися про обмін',href:'#tradein'},
- {img:'/media/imported/home-hero-3.webp',tag:'Навісне обладнання',title:['Повний комплект','для ваших','агрозавдань'],sub:'Плуги, фрези, сівалки та косарки. Підберемо обладнання під вашу техніку.',cta:'Обрати обладнання',href:'/catalog?category=equipment'}
+ {img:'/media/imported/home-hero-3.webp',tag:'Навісне обладнання',title:['Повний комплект','для ваших','агрозавдань'],sub:'Плуги, фрези, сівалки та косарки. Підберемо обладнання під вашу техніку.',cta:'Обрати обладнання',href:'/catalog/equipment'}
 ];
 const benefits=[{icon:Shield,title:'Офіційна гарантія',sub:'Підтримка після покупки'},{icon:Truck,title:'Доставка по Україні',sub:'Умови уточнюйте у менеджера'},{icon:RefreshCw,title:'Trade-In',sub:'Оновлення вашої техніки'},{icon:Headphones,title:'Підбір техніки',sub:'Безкоштовна консультація'}];
 export default function Hero({onCallbackClick}){

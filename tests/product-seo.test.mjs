@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {productTitle,productDescription,productMetaDescription} from '../src/lib/product-seo.mjs';
+const rows=JSON.parse(readFileSync(new URL('../data/products.json',import.meta.url),'utf8')).filter(p=>p.is_active);
+test('active products have titles and descriptions without changing original descriptions',()=>{const titles=rows.map(productTitle);assert.equal(new Set(titles).size,titles.length);for(const p of rows){assert.ok(productDescription(p).length>30);assert.ok(productMetaDescription(p).length<=160);if(p.description?.trim())assert.equal(productDescription(p),p.description.trim());}});
+test('missing specs never inferred from model number',()=>{const p={id:'6a7c419bba18f9a4dc743e13',name:'Файтер T-254RD',category_type:'tractor',description:''};assert.ok(!/40 к\.с\.|25 к\.с\./.test(productDescription(p)));});

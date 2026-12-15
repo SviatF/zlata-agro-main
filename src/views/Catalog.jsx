@@ -16,8 +16,8 @@ const SORT_OPTIONS = [
   { value: 'name', label: 'За назвою' },
 ];
 
-export default function Catalog() {
-  const [tab, setTab] = useState('tractors');
+export default function Catalog({initialTab='tractors'}={}) {
+  const [tab, setTab] = useState(initialTab);
   const [search, setSearch] = useState('');
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [selectedCategories, setSelectedCategories] = useState([]);
@@ -27,7 +27,7 @@ export default function Catalog() {
   const [showModal, setShowModal] = useState(false);
   const [selectedProduct,setSelectedProduct]=useState(null);
   const openCallback=(item=null)=>{setSelectedProduct(item?.id?item:null);setShowModal(true)};
-  const router=useRouter();useEffect(()=>{if(router.isReady&&router.query.category==='equipment')setTab('equipment');},[router.isReady,router.query.category]);
+  const router=useRouter();useEffect(()=>{if(router.isReady){setTab(router.query.category==='equipment'?'equipment':initialTab);setSelectedBrands([]);setSelectedCategories([]);}},[router.isReady,router.query.category,initialTab]);
 
   const { data: allProducts = [], isLoading } = useQuery({
     queryKey: ['products', tab],
@@ -90,9 +90,9 @@ export default function Catalog() {
           <div className="flex items-end gap-4">
             <div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight">
-                Каталог <span className="shimmer-gold">техніки</span>
+                {initialTab==='equipment'?<>Навісне <span className="shimmer-gold">обладнання</span></>:<>Каталог <span className="shimmer-gold">мінітракторів</span></>}
               </h1>
-              <p className="text-gray-400 text-base mt-3">Офіційні дилери провідних брендів. Гарантія, доставка по Україні.</p>
+              <p className="text-gray-400 text-base mt-3">{initialTab==='equipment'?'Підбір навісного обладнання за моделлю трактора, видом робіт і параметрами сумісності.':'Порівняйте моделі мінітракторів, ціни та характеристики. Гарантія, Trade-In, доставка по Україні.'}</p>
             </div>
           </div>
         </div>
@@ -101,15 +101,14 @@ export default function Catalog() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex border-b border-white/8">
             {[{ id: 'tractors', label: 'Трактори' }, { id: 'equipment', label: 'Навісне обладнання' }].map(t => (
-              <button key={t.id}
-                onClick={() => { setTab(t.id); setSelectedBrands([]); setSelectedCategories([]); }}
+              <Link key={t.id} to={t.id==='equipment'?'/catalog/equipment':'/catalog'} aria-current={t.id===tab?'page':undefined}
                 className={`px-6 py-4 text-sm font-bold border-b-2 transition-all ${
                   tab === t.id
                     ? 'border-[#C9A227] text-[#C9A227]'
                     : 'border-transparent text-gray-500 hover:text-gray-300'
                 }`}>
                 {t.label}
-              </button>
+              </Link>
             ))}
           </div>
         </div>
@@ -249,6 +248,13 @@ export default function Catalog() {
         ) }
       </div>
 
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
+        <div className="bg-white rounded-2xl border border-gray-100 p-5 sm:p-8">
+          <h2 className="text-xl md:text-2xl font-black text-[#0F1A14] mb-3">{initialTab==='equipment'?'Як підібрати навісне обладнання':'Як вибрати мінітрактор для господарства'}</h2>
+          <p className="text-gray-600 leading-relaxed">{initialTab==='equipment'?'Для оранки, підготовки ґрунту, міжрядного обробітку й посіву потрібні різні типи обладнання. Врахуйте спосіб агрегатування, робочу ширину, потужність і характеристики вашого трактора. Не всі моделі універсально сумісні: уточніть параметри перед покупкою.':'Почніть із площі ділянки, типу ґрунту й переліку робіт. Для саду, обробітку землі та перевезення вантажів можуть знадобитися різні потужність, габарити та комплектація. Порівняйте моделі в каталозі, визначте потрібне навісне обладнання й уточніть паспортні характеристики та повну вартість у менеджера.'}</p>
+          <Link to={initialTab==='equipment'?'/catalog':'/catalog/equipment'} className="inline-block mt-4 font-bold text-[#0F1A14] underline underline-offset-4">{initialTab==='equipment'?'Каталог мінітракторів':'Каталог навісного обладнання'}</Link>
+        </div>
+      </section>
       {/* CTA bottom */}
       <div className="bg-[#080E09] py-16 relative overflow-hidden">
         <div className="absolute inset-0 opacity-5"

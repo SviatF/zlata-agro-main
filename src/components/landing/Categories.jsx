@@ -13,7 +13,7 @@ const cats = [
     title: 'Навісне обладнання',
     desc: 'Плуги, фрези, сівалки, косарки та мульчери для вашого трактора',
     img: '/media/imported/home-category-2.webp',
-    count: 'Підбір обладнання', href:'/catalog?category=equipment',
+    count: 'Підбір обладнання', href:'/catalog/equipment',
     color: 'from-[#1B2C1B] to-[#2D4A2D]',
   },
   {
