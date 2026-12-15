@@ -102,6 +102,20 @@ export default function About() {
                 ))}
               </div>
             </div>
+
+            {/* Digital partnership — separate from equipment brands */}
+            <div className="mt-8 border-t border-white/10 pt-6">
+              <h3 className="text-xs font-bold tracking-widest uppercase text-gray-400 mb-3">Цифрове партнерство</h3>
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-12 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5" aria-hidden="true">
+                  <img src="/partners/pts-mark.svg" alt="" width="34" height="22" loading="lazy" decoding="async" />
+                </span>
+                <p className="min-w-0 text-sm leading-relaxed text-gray-300">
+                  Цифровий напрям Zlata Agro — співпраця з маркетинговою командою{' '}
+                  <a href="https://pts-cooperation.com/?utm_source=zlataagro&utm_medium=referral&utm_campaign=client_partners&utm_content=about_page" rel="nofollow" className="font-semibold text-[#d7b66b] underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d7b66b]">PTS Cooperation</a>.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
