@@ -1,1 +1,1 @@
-import ProductDetail from '@/views/ProductDetail';import Seo from '@/components/Seo';export default function Page(){return <><Seo noindex/><ProductDetail/></>;}
+import ProductDetail from '@/views/ProductDetail';import Seo from '@/components/Seo';export default function Page(){return <><Seo path="/product-runtime" title="Картка техніки — Zlata Agro" noindex/><ProductDetail/></>;}

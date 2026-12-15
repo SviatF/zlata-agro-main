@@ -1,4 +1,5 @@
 import {ProductTools,RecentProducts,TrackProduct} from '@/components/shopping/ShoppingTools';
+import {productDescription} from '@/lib/product-seo.mjs';
 import { useState } from 'react';
 import { Link, useParams } from '@/lib/navigation';
 import { ArrowLeft, Phone, ShoppingCart, ChevronRight, Shield, Truck, RefreshCw } from 'lucide-react';
@@ -13,20 +14,20 @@ const formatPrice = (price) => price ? price.toLocaleString('uk-UA') + ' грн'
 
 const getTractorSpecs = (item) => [
   { label: 'Бренд', value: item.brand || '—' },
-  { label: 'Потужність', value: item.power_hp ? `${item.power_hp} к.с.` : (item.specs?.split(',')[0] || '—') },
-  { label: 'Привід', value: item.drive_type || '4х4' },
-  { label: 'Гарантія', value: item.warranty || '12 місяців' },
-  { label: 'Тип палива', value: item.fuel_type || 'Дизель' },
-  { label: 'Доставка', value: item.delivery || 'По всій Україні' },
+  { label: 'Потужність', value: item.power_hp ? `${item.power_hp} к.с.` : '—' },
+  { label: 'Привід', value: item.drive_type || '—' },
+  { label: 'Гарантія', value: item.warranty || '—' },
+  { label: 'Тип палива', value: item.fuel_type || '—' },
+  { label: 'Доставка', value: item.delivery || '—' },
 ].filter(s => s.value && s.value !== '—');
 
 const getEquipmentSpecs = (item) => [
   { label: 'Категорія', value: item.equipment_category || item.category || '—' },
   { label: 'Параметри', value: item.parameters || item.specs || '—' },
-  { label: 'Гарантія', value: item.warranty || '6 місяців' },
-  { label: 'Доставка', value: item.delivery || 'По всій Україні' },
-  { label: 'Виробник', value: item.manufacturer_country || 'Польща / Україна' },
-  { label: 'Сумісність', value: item.compatibility || 'Forte, ДМТЗ, Скаут, Dongfeng' },
+  { label: 'Гарантія', value: item.warranty || '—' },
+  { label: 'Доставка', value: item.delivery || '—' },
+  { label: 'Виробник', value: item.manufacturer_country || '—' },
+  { label: 'Сумісність', value: item.compatibility || '—' },
 ].filter(s => s.value && s.value !== '—');
 
 export default function ProductDetail({initialProductId} = {}) {
@@ -64,7 +65,7 @@ export default function ProductDetail({initialProductId} = {}) {
 
   const isTractor = item.category_type === 'tractor';
   const specs = isTractor ? getTractorSpecs(item) : getEquipmentSpecs(item);
-  const description = item.description || '';
+  const description = productDescription(item);
 
   // Build images array: main_image first, then gallery
   const images = [
@@ -116,7 +117,7 @@ export default function ProductDetail({initialProductId} = {}) {
 
               {item.specs && (
                 <div className="flex flex-wrap gap-2 mb-6">
-                  {item.specs.split(',').map((s, i) => (
+                  {item.specs.split(',').filter(s=>s.trim()).map((s, i) => (
                     <span key={i} className="bg-gray-100 text-gray-700 text-sm font-semibold px-3 py-1 rounded-lg">{s.trim()}</span>
                   ))}
                 </div>
@@ -181,11 +182,16 @@ export default function ProductDetail({initialProductId} = {}) {
         {/* Description */}
         {description && (
           <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 mt-6">
-            <h2 className="text-2xl font-black text-[#0F1A14] mb-4">Опис</h2>
+            <h2 className="text-2xl font-black text-[#0F1A14] mb-4">Опис та особливості</h2>
             <div className="text-gray-600 leading-relaxed whitespace-pre-line text-base">{description}</div>
           </div>
         )}
 
+        <section className="bg-white rounded-3xl border border-gray-100 p-5 sm:p-8 mt-6">
+          <h2 className="text-xl sm:text-2xl font-black text-[#0F1A14] mb-3">Що уточнити перед замовленням</h2>
+          <p className="text-gray-600 leading-relaxed">{isTractor ? 'Перевірте паспортні характеристики, комплектацію, тип навісної системи та відповідність техніки вашим роботам. Менеджер допоможе уточнити умови доставки й гарантії.' : 'Для підбору обладнання уточніть модель трактора, спосіб кріплення, потрібну робочу ширину та вимоги до потужності. Підтвердіть сумісність і ціну з менеджером до замовлення.'}</p>
+          <Link to={isTractor?'/catalog/equipment':'/catalog'} className="inline-block mt-4 font-bold text-[#0F1A14] underline underline-offset-4">{isTractor?'Переглянути навісне обладнання':'Переглянути мінітрактори'}</Link>
+        </section>
         <div className="mt-8 text-center">
           <Link to="/catalog" className="inline-flex items-center gap-2 text-gray-500 hover:text-[#C9A227] font-semibold transition-colors">
             <ArrowLeft size={16} /> Повернутись до каталогу
