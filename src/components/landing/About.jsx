@@ -111,8 +111,8 @@ export default function About() {
                   <img src="/partners/pts-mark.svg" alt="" width="34" height="22" loading="lazy" decoding="async" />
                 </span>
                 <p className="min-w-0 text-sm leading-relaxed text-gray-300">
-                  Zlata Agro співпрацює з маркетинговою командою{' '}
-                  <a href="https://pts-cooperation.com/?utm_source=zlataagro&utm_medium=referral&utm_campaign=client_partners&utm_content=about_page" rel="nofollow" className="inline-block font-semibold text-[#d7b66b] underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d7b66b]">PTS Cooperation</a> у напрямі performance-маркетингу. Співпраця охоплює запуск рекламних кампаній у Meta Ads, аналітику звернень потенційних покупців та оцінювання ефективності цифрових каналів залучення клієнтів.
+                  Zlata Agro співпрацює з командою{' '}
+                  <a href="https://pts-cooperation.com/?utm_source=zlataagro&utm_medium=referral&utm_campaign=client_partners&utm_content=about_page" rel="nofollow" className="inline-block font-semibold text-[#d7b66b] underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d7b66b]">PTS Cooperation</a> у сфері веброзробки та performance-маркетингу. Команда розробила сайт Zlata Agro, здійснює запуск рекламних кампаній у Meta Ads та аналізує звернення потенційних покупців агротехніки.
                 </p>
               </div>
             </div>
