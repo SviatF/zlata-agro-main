@@ -3,8 +3,8 @@ import {readFile,access} from 'node:fs/promises';const rows=JSON.parse(await rea
 // A single branded reference must be present in prerendered home markup only.
 const ptsHref='https://pts-cooperation.com/?utm_source=zlataagro&amp;utm_medium=referral&amp;utm_campaign=client_partners&amp;utm_content=about_page';
 const bodyHtml=html=>html.split('<script id="__NEXT_DATA__"')[0];
-const aboutMarkup=bodyHtml(home).match(/<section\\b[^>]*id="about"[^>]*>[\\s\\S]*?<\\/section>/)?.[0];
-const ptsLinks=(bodyHtml(home).match(/<a\\b[^>]*href="https:\\/\\/pts-cooperation\\.com\\/[^"]*"[^>]*>[\\s\\S]*?<\\/a>/g)||[]);
+const aboutMarkup=bodyHtml(home).match(/<section\b[^>]*id="about"[^>]*>[\s\S]*?<\/section>/)?.[0];
+const ptsLinks=(bodyHtml(home).match(/<a\b[^>]*href="https:\/\/pts-cooperation\.com\/[^"]*"[^>]*>[\s\S]*?<\/a>/g)||[]);
 if(ptsLinks.length!==1||!aboutMarkup?.includes(ptsLinks[0])||!ptsLinks[0].includes(ptsHref)||!ptsLinks[0].includes('rel="nofollow"')||!ptsLinks[0].includes('>PTS Cooperation</a>'))throw Error('PTS partnership link must be static, unique and confined to About');
 if(!aboutMarkup.includes('src="/partners/pts-mark.svg"'))throw Error('Missing local PTS mark');
 await access('out/partners/pts-mark.svg');
