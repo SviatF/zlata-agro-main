@@ -22,7 +22,7 @@ for(const p of expected){
  if(!html.includes('rel="canonical" href="'+origin+p+'"')&&!html.includes('href="'+origin+p+'" rel="canonical"'))throw Error('Canonical mismatch '+p);
  if(!/<meta name="robots" content="index, follow"/.test(html))throw Error('Indexability mismatch '+p);
  if((html.match(/<h1\b/g)||[]).length!==1)throw Error('H1 mismatch '+p);
- const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
+ const title=html.match(/<title\b[^>]*>([^<]+)<\/title>/i)?.[1];
  if(!title||titles.has(title))throw Error('Missing/duplicate title '+p);titles.add(title);
 }
 const eqHtml=bodyHtml(await readFile('out/catalog/equipment.html','utf8'));
